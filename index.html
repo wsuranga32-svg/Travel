@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Travel of Srilanka - Professional car rental &amp; tour services across all districts of Sri Lanka. Welcome to paradise!">
+    <title>Travel of Srilanka | Welcome to Paradise Island</title>
+    
+    <!-- Tailwind CSS CDN (makes the site super beautiful &amp; modern with zero effort) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap');
+        
+        :root {
+            --primary: #ff6b00; /* Vibrant Sri Lankan saffron orange */
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                              url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=2000&amp;q=90');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #ff6b00;
+            transform: translateY(-2px);
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgb(255 107 0 / 0.25);
+        }
+        
+        .district-pill {
+            transition: all 0.3s ease;
+        }
+        
+        .district-pill:hover {
+            background-color: #ff6b00;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b00, #00c853);
+            border-radius: 9999px;
+        }
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b00, #00c853);
+            z-index: 50;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    
+    <!-- SCROLL PROGRESS BAR (beautiful colorful touch) -->
+    <div id="scrollProgress" class="scroll-progress w-0"></div>
+
+    <!-- TOP CALL US BAR - 24 HOURS (prominent &amp; colorful) -->
+    <div class="bg-gradient-to-r from-[#ff6b00] to-[#00c853] text-white py-3 text-center text-sm font-medium shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center items-center gap-x-8 gap-y-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-phone-volume text-xl animate-pulse"></i>
+                <span class="font-semibold">Call us 24 hours a day, 7 days a week!</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-6">
+                <a href="tel:+94776093921" class="hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-phone"></i>
+                    +94 776 093 921
+                </a>
+                <a href="tel:+94773885161" class="hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-phone"></i>
+                    +94 773 885 161
+                </a>
+                <a href="https://wa.me/94776093921" target="_blank" 
+                   class="bg-white text-[#ff6b00] px-5 py-1 rounded-full font-semibold flex items-center gap-2 hover:scale-110 transition">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    WhatsApp (Message Only)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-[#ff6b00] to-[#00c853] rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner">
+                        🇱🇰
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b00] to-[#00c853]">
+                            Travel of Srilanka
+                        </h1>
+                        <p class="text-xs -mt-1 text-gray-500 font-medium">Your Paradise Awaits</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-lg font-medium">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#districts" class="nav-link">Districts</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="https://wa.me/94776093921" target="_blank"
+                   class="hidden md:flex items-center gap-3 bg-[#ff6b00] hover:bg-orange-600 text-white px-8 py-3.5 rounded-3xl font-semibold text-lg shadow-lg shadow-orange-500/30 transition">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    Book Your Ride Now
+                </a>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobileMenuBtn"
+                        class="md:hidden w-12 h-12 bg-gradient-to-br from-[#ff6b00] to-[#00c853] text-white rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg font-medium">
+                <a href="#home" onclick="toggleMobileMenu()" class="nav-link">Home</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="nav-link">Our Services</a>
+                <a href="#districts" onclick="toggleMobileMenu()" class="nav-link">All Districts</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link">Get in Touch</a>
+                <a href="https://wa.me/94776093921" target="_blank"
+                   class="bg-[#ff6b00] text-white py-4 rounded-3xl text-center font-bold flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    Message us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-6 text-center text-white">
+            <div class="max-w-4xl mx-auto">
+                <!-- Welcome Text -->
+                <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-xl px-8 py-3 rounded-3xl mb-8 border border-white/30">
+                    <div class="w-3 h-3 bg-[#00c853] rounded-full animate-pulse"></div>
+                    <span class="uppercase tracking-[3px] font-semibold text-sm">Welcome to the Pearl of the Indian Ocean</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-bold leading-none mb-6 drop-shadow-2xl">
+                    Welcome to<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b00] via-[#00c853] to-[#00d4ff]">
+                        Travel of Srilanka
+                    </span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl font-light mb-12 max-w-2xl mx-auto">
+                    Discover Sri Lanka with comfort, safety &amp; joy.<br>
+                    Professional drivers • All districts covered • 24/7 support
+                </p>
+                
+                <!-- Hero Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#services" 
+                       class="bg-white text-[#ff6b00] hover:bg-orange-100 text-xl font-semibold px-10 py-6 rounded-3xl flex items-center justify-center gap-3 group">
+                        Explore Our Cars
+                        <i class="fa-solid fa-arrow-right group-active:rotate-45 transition"></i>
+                    </a>
+                    
+                    <a href="https://wa.me/94776093921" target="_blank"
+                       class="border-2 border-white/90 hover:bg-white/10 text-white text-xl font-semibold px-10 py-6 rounded-3xl flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                        Message us instantly
+                    </a>
+                </div>
+                
+                <!-- Trust signals -->
+                <div class="mt-16 flex flex-wrap justify-center gap-x-10 gap-y-4 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-2xl text-[#00c853]"></i>
+                        <div>
+                            <span class="block font-semibold">Licensed &amp; Insured</span>
+                            <span class="text-xs opacity-75">Sri Lanka Tourism Board Approved</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-2xl text-[#00d4ff]"></i>
+                        <div>
+                            <span class="block font-semibold">24/7 Support</span>
+                            <span class="text-xs opacity-75">+94 776 093 921 / +94 773 885 161</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-car text-2xl text-[#ff6b00]"></i>
+                        <div>
+                            <span class="block font-semibold">Modern Fleet</span>
+                            <span class="text-xs opacity-75">Flex • Mini • Sedan &amp; more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll down indicator -->
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center text-white/80 animate-bounce">
+            <p class="text-xs tracking-widest mb-2">SCROLL FOR MORE BEAUTY</p>
+            <i class="fa-solid fa-chevron-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-gradient-to-r from-[#ff6b00] to-[#00c853] text-white text-sm font-bold px-6 py-2 rounded-full mb-4">OUR FLEET</span>
+                <h2 class="section-header text-5xl font-bold mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-lg mx-auto">
+                    Comfortable, clean and reliable vehicles for your perfect Sri Lanka journey
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Flex Car -->
+                <div class="service-card bg-gradient-to-br from-orange-50 to-amber-50 rounded-3xl p-8 border border-orange-100 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-orange-100 text-[#ff6b00] rounded-2xl flex items-center justify-center text-5xl">
+                        🚐
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Flex Car / Van</h3>
+                    <p class="text-gray-600 mb-8">Spacious &amp; comfortable for families or group tours. Perfect for long journeys across the island.</p>
+                    <div class="inline-flex items-center gap-2 text-[#ff6b00] font-medium">
+                        <span class="text-sm">Starting from</span>
+                        <span class="text-4xl font-bold">LKR 4,500</span>
+                        <span class="text-sm">/day</span>
+                    </div>
+                </div>
+                
+                <!-- Mini Car -->
+                <div class="service-card bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-100 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-emerald-100 text-[#00c853] rounded-2xl flex items-center justify-center text-5xl">
+                        🚗
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Mini Car</h3>
+                    <p class="text-gray-600 mb-8">Compact, fuel-efficient and ideal for city tours &amp; couples. Easy to drive in any terrain.</p>
+                    <div class="inline-flex items-center gap-2 text-[#00c853] font-medium">
+                        <span class="text-sm">Starting from</span>
+                        <span class="text-4xl font-bold">LKR 3,200</span>
+                        <span class="text-sm">/day</span>
+                    </div>
+                </div>
+                
+                <!-- Sedan Car -->
+                <div class="service-card bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 border border-blue-100 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-blue-100 text-[#00d4ff] rounded-2xl flex items-center justify-center text-5xl">
+                        🚘
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Sedan Car</h3>
+                    <p class="text-gray-600 mb-8">Elegant, air-conditioned and perfect for business or sightseeing. Premium comfort guaranteed.</p>
+                    <div class="inline-flex items-center gap-2 text-[#00d4ff] font-medium">
+                        <span class="text-sm">Starting from</span>
+                        <span class="text-4xl font-bold">LKR 3,800</span>
+                        <span class="text-sm">/day</span>
+                    </div>
+                </div>
+                
+                <!-- Other -->
+                <div class="service-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 border border-purple-100 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-5xl">
+                        🌟
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Other Vehicles</h3>
+                    <p class="text-gray-600 mb-8">Luxury SUVs, 4×4 jeeps, buses &amp; custom tour packages. Just tell us what you need!</p>
+                    <a href="https://wa.me/94776093921" target="_blank"
+                       class="block w-full bg-purple-600 hover:bg-purple-700 text-white py-4 rounded-2xl font-semibold">Request Custom Quote →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTRICTS SECTION -->
+    <section id="districts" class="py-24 bg-gradient-to-br from-[#ff6b00]/5 to-[#00c853]/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-white shadow px-6 py-2 rounded-3xl text-[#ff6b00] font-semibold text-sm mb-4">COVERING THE ENTIRE ISLAND</span>
+                <h2 class="section-header text-5xl font-bold mb-4">Our Services Reach Every District</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    No matter where you want to go in Sri Lanka — from the beaches of Galle to the mountains of Nuwara Eliya — we are there for you.
+                </p>
+            </div>
+            
+            <!-- Districts Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                <!-- All 25 districts as beautiful colorful pills -->
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Ampara</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Anuradhapura</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Badulla</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Batticaloa</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Colombo</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Galle</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Gampaha</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Hambantota</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Jaffna</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Kalutara</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Kandy</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Kegalle</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Kilinochchi</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Kurunegala</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Mannar</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Matale</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Matara</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Monaragala</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Mullaitivu</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Nuwara Eliya</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Polonnaruwa</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Puttalam</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Ratnapura</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Trincomalee</div>
+                <div class="district-pill bg-white shadow-md text-center py-5 px-6 rounded-3xl font-semibold text-lg border border-[#ff6b00]/20">Vavuniya</div>
+            </div>
+            
+            <div class="text-center mt-12 bg-white rounded-3xl shadow p-8 max-w-2xl mx-auto">
+                <p class="text-2xl font-medium text-gray-700">
+                    ✅ Services available in <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b00] to-[#00c853]">ALL 25 districts</span> of Sri Lanka
+                </p>
+                <p class="mt-4 text-gray-600">Pick-up &amp; drop-off anywhere — airports, hotels, railway stations or your doorstep!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CONTACT / FOOTER SECTION -->
+    <footer id="contact" class="bg-gradient-to-br from-[#1a1a1a] to-[#2a2a2a] text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                
+                <!-- Left - Owner Info -->
+                <div>
+                    <h3 class="text-4xl font-bold mb-8">Weerasinghe Suranga Nuwan</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope text-[#ff6b00] text-2xl mt-1"></i>
+                            <div>
+                                <p class="font-medium">Email</p>
+                                <a href="mailto:wsuranga715@gmail.com" class="text-[#00c853] hover:underline text-xl">wsuranga715@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <i class="fa-brands fa-whatsapp text-[#00c853] text-3xl"></i>
+                            <div>
+                                <p class="font-medium">WhatsApp (Message Only)</p>
+                                <a href="https://wa.me/94776093921" target="_blank" class="text-[#00c853] hover:underline text-2xl">+94 776 093 921</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-phone text-[#ff6b00] text-2xl mt-1"></i>
+                            <div>
+                                <p class="font-medium">24-Hour Hotline</p>
+                                <p class="text-2xl">+94 776 093 921 • +94 773 885 161</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Middle - Quick Info -->
+                <div>
+                    <h4 class="uppercase text-[#ff6b00] font-semibold mb-6">Travel of Srilanka</h4>
+                    <p class="leading-relaxed text-gray-300 mb-8">
+                        Professional private car &amp; driver services for tourists and locals.<br>
+                        Safe • Reliable • Affordable • Island-wide coverage.
+                    </p>
+                    <div class="flex gap-6 text-4xl">
+                        <i class="fa-brands fa-facebook hover:text-[#00c853] cursor-pointer"></i>
+                        <i class="fa-brands fa-instagram hover:text-[#00c853] cursor-pointer"></i>
+                        <i class="fa-brands fa-whatsapp hover:text-[#00c853] cursor-pointer"></i>
+                    </div>
+                </div>
+                
+                <!-- Right - Final Call to Action -->
+                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 text-center flex flex-col justify-center">
+                    <h3 class="text-3xl font-semibold mb-4">Ready to explore Sri Lanka?</h3>
+                    <p class="text-xl text-gray-300 mb-8">Message us now and get an instant quote!</p>
+                    <a href="https://wa.me/94776093921" target="_blank"
+                       class="mx-auto flex items-center justify-center gap-4 bg-[#00c853] hover:bg-green-600 text-white text-2xl font-bold py-6 px-12 rounded-3xl w-fit">
+                        <i class="fa-brands fa-whatsapp text-4xl"></i>
+                        OPEN WHATSAPP
+                    </a>
+                    <p class="text-xs mt-8 text-white/60">We reply within minutes</p>
+                </div>
+            </div>
+            
+            <!-- Bottom copyright -->
+            <div class="border-t border-white/20 mt-16 pt-8 text-center text-xs text-white/60 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>© 2026 Travel of Srilanka • All Rights Reserved</p>
+                <p>Designed with ❤️ for the most beautiful island in the world</p>
+                <p>Created for Weerasinghe Suranga Nuwan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind configuration - vibrant Sri Lankan colors
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#ff6b00',
+                            accent: '#00c853'
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        // Scroll progress bar
+        function updateScrollProgress() {
+            const progressBar = document.getElementById('scrollProgress')
+            const scrollTop = window.scrollY
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+            const scrollPercent = (scrollTop / docHeight) * 100
+            progressBar.style.width = `${scrollPercent}%`
+        }
+        
+        // Smooth scroll for anchor links
+        function enableSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') === '#home') return
+                    e.preventDefault()
+                    const target = document.querySelector(this.getAttribute('href'))
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        })
+                    }
+                })
+            })
+        }
+        
+        // Keyboard shortcut: press "/" to focus on WhatsApp
+        function addKeyboardShortcut() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                    e.preventDefault()
+                    window.open('https://wa.me/94776093921', '_blank')
+                }
+            })
+        }
+        
+        // Main initialization
+        window.onload = function () {
+            initializeTailwind()
+            enableSmoothScroll()
+            addKeyboardShortcut()
+            
+            // Scroll progress listener
+            window.addEventListener('scroll', updateScrollProgress)
+            
+            // Mobile menu button
+            const mobileBtn = document.getElementById('mobileMenuBtn')
+            mobileBtn.addEventListener('click', toggleMobileMenu)
+            
+            console.log('%c✅ Travel of Srilanka website ready! Beautiful, colorful &amp; fully functional.', 'background:#ff6b00;color:white;padding:4px 8px;border-radius:8px;font-weight:bold')
+        }
+    </script>
+</body>
+</html>
